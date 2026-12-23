@@ -114,7 +114,7 @@ FONT = {
     "S": [0x31, 0x49, 0x49, 0x49, 0x46], "T": [0x40, 0x40, 0x7F, 0x40, 0x40],
     "U": [0x7E, 0x01, 0x01, 0x01, 0x7E], "W": [0x7E, 0x01, 0x0E, 0x01, 0x7E],
     "Y": [0x70, 0x08, 0x07, 0x08, 0x70], " ": [0, 0, 0, 0, 0],
-    ".": [0, 0, 1, 0, 0], "!": [0, 0, 0x5F, 0, 0], "'": [0, 0x60, 0x60, 0, 0],
+    ".": [0, 0, 1, 0, 0], "!": [0, 0, 0x7D, 0, 0], "'": [0, 0x60, 0x60, 0, 0],
     "-": [8, 8, 8, 8, 8],
 }
 
@@ -449,6 +449,45 @@ def draw_mice():
     text("FLOUR", 644, 912, 2, (150, 110, 70))
 
 
+
+def draw_details(rng):
+    """Storytelling pass: midnight clock, flour paw-prints, steam, counter lights."""
+    # wall clock at midnight -- the secret shift nobody sees
+    circle(168, 158, 74, WOOD_D)
+    circle(168, 158, 62, (255, 244, 218))
+    for i in range(12):
+        a = i * math.pi / 6
+        circle(168 + 50 * math.sin(a), 158 - 50 * math.cos(a), 5 if i % 3 else 7, INK)
+    line(168, 158, 168, 112, 9, INK)                        # minute hand: 12
+    line(168, 158, 176, 124, 11, RED)                       # hour hand: just past 12
+    circle(168, 158, 8, GOLD)
+    text("MIDNIGHT", 168, 248, 2, (255, 220, 170))
+    # flour paw-prints trailing across the counter and floor
+    for px_, py_, sc in ((368, 792, 1.0), (618, 798, 0.9), (252, 962, 1.2), (420, 986, 1.1)):
+        ellipse(px_, py_, 13 * sc, 10 * sc, (255, 252, 244), 0.85)
+        for dx in (-14, -5, 5, 14):
+            circle(px_ + dx * sc, py_ - 13 * sc, 4.5 * sc, (255, 252, 244), 0.85)
+    # steam curls over the fresh cupcakes and gingerbread tray
+    for sx, sy in ((430, 676), (500, 668), (570, 676), (212, 452)):
+        for i in range(4):
+            ring(sx + (10 if i % 2 else -10), sy - i * 26, 11 + i * 3, 6,
+                 (255, 250, 240), 0.38 - i * 0.07)
+    # fairy lights strung along the counter front
+    cols = [RED, GOLD, (90, 200, 140), (255, 150, 200)]
+    pts = [(150 + i * 38, 830 + 12 * math.sin(i * 1.1)) for i in range(17)]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        line(x1, y1, x2, y2, 4, GREEN)
+    for i, (x, y) in enumerate(pts):
+        glow(x, y + 9, 15, cols[i % 4], 0.5)
+        circle(x, y + 9, 6, cols[i % 4])
+    # scattered crumbs and a dropped star cookie by the mice
+    for _ in range(60):
+        circle(rng.uniform(160, 750), rng.uniform(784, 806), rng.uniform(1.5, 3.5),
+               (196, 138, 76), 0.8)
+    star(352, 956, 17, (222, 164, 92))
+    star(352, 956, 10, (240, 196, 128))
+
+
 def vignette():
     for y in range(H):
         for x in range(0, W, 4):
@@ -489,6 +528,7 @@ def main():
     draw_cat()
     draw_counter(rng)
     draw_mice()
+    draw_details(rng)
     draw_garland(rng)
     vignette()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
