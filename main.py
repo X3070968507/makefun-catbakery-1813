@@ -103,7 +103,7 @@ def gradient(y0, y1, top, bottom, x0=0, x1=W):
 
 # --- tiny 5x7 bitmap font (only glyphs the signs need) ---
 FONT = {
-    "A": [0x7E, 0x11, 0x11, 0x11, 0x7E], "B": [0x7F, 0x49, 0x49, 0x49, 0x36],
+    "A": [0x3F, 0x48, 0x48, 0x48, 0x3F], "B": [0x7F, 0x49, 0x49, 0x49, 0x36],
     "C": [0x3E, 0x41, 0x41, 0x41, 0x22], "D": [0x7F, 0x41, 0x41, 0x22, 0x1C],
     "E": [0x7F, 0x49, 0x49, 0x49, 0x41], "F": [0x7F, 0x48, 0x48, 0x48, 0x40],
     "G": [0x3E, 0x41, 0x49, 0x49, 0x7A], "H": [0x7F, 0x08, 0x08, 0x08, 0x7F],
@@ -111,7 +111,7 @@ FONT = {
     "L": [0x7F, 0x01, 0x01, 0x01, 0x01], "M": [0x7F, 0x20, 0x10, 0x20, 0x7F],
     "N": [0x7F, 0x10, 0x08, 0x04, 0x7F], "O": [0x3E, 0x41, 0x41, 0x41, 0x3E],
     "P": [0x7F, 0x48, 0x48, 0x48, 0x30], "R": [0x7F, 0x48, 0x4C, 0x4A, 0x39],
-    "S": [0x26, 0x49, 0x49, 0x49, 0x32], "T": [0x40, 0x40, 0x7F, 0x40, 0x40],
+    "S": [0x31, 0x49, 0x49, 0x49, 0x46], "T": [0x40, 0x40, 0x7F, 0x40, 0x40],
     "U": [0x7E, 0x01, 0x01, 0x01, 0x7E], "W": [0x7E, 0x01, 0x0E, 0x01, 0x7E],
     "Y": [0x70, 0x08, 0x07, 0x08, 0x70], " ": [0, 0, 0, 0, 0],
     ".": [0, 0, 1, 0, 0], "!": [0, 0, 0x5F, 0, 0], "'": [0, 0x60, 0x60, 0, 0],
@@ -252,9 +252,9 @@ def draw_shelves(rng):
     # hanging sign
     line(430, 40, 470, 84, 5, INK)
     line(600, 40, 560, 84, 5, INK)
-    rrect(392, 82, 638, 140, 14, (70, 40, 28))
-    rrect(400, 90, 630, 132, 10, (255, 238, 200))
-    text("SECRET BAKERY", 515, 98, 4, (140, 44, 40))
+    rrect(372, 82, 658, 140, 14, (70, 40, 28))
+    rrect(380, 90, 650, 132, 10, (255, 238, 200))
+    text("SECRET BAKERY", 515, 100, 3, (140, 44, 40))
 
 
 def draw_garland(rng):
@@ -367,12 +367,6 @@ def draw_cat():
         circle(gx + 7, 512, 3.5, CREAM)
         circle(gx, 544, 4, RED)
         circle(gx, 558, 4, GREEN)
-    # right arm: paw to mouth, "shh"
-    line(618, 664, 640, 560, 62, CAT)
-    circle(632, 548, 40, CAT)
-    for i in range(3):                                      # toe beans
-        circle(614 + i * 18, 524, 8, (255, 170, 180))
-    ellipse(632, 552, 16, 12, (255, 170, 180))
     # ears
     polygon([(cx - 148, cy - 96), (cx - 168, cy - 238), (cx - 44, cy - 160)], CAT)
     polygon([(cx + 148, cy - 96), (cx + 168, cy - 238), (cx + 44, cy - 160)], CAT)
@@ -419,11 +413,19 @@ def draw_cat():
     # red neckerchief knot
     polygon([(cx - 34, 592), (cx + 34, 592), (cx, 656)], RED)
     circle(cx, 594, 15, (160, 30, 38))
+    # right arm raised after the face: paw pressed to the mouth, "shh!"
+    line(630, 690, 622, 584, 64, CAT)
+    circle(618, 566, 42, CAT)
+    circle(618, 566, 42, CAT_D, 0.0)
+    for i in range(3):                                      # toe beans
+        circle(598 + i * 20, 538, 9, (255, 170, 180))
+    ellipse(618, 572, 17, 13, (255, 170, 180))
+    text("SHH!", 742, 448, 3, (255, 238, 200))               # whispered aside
 
 
 def draw_mice():
     # two tiny mouse helpers with a candy cane / flour sack
-    for mx, my, flip in ((232, 902, 1), (688, 922, -1)):
+    for mx, my, flip in ((232, 928, 1), (700, 940, -1)):
         ellipse(mx, my, 44, 34, (168, 160, 172))
         circle(mx + flip * 40, my - 22, 27, (178, 170, 182))
         circle(mx + flip * 26, my - 46, 15, (178, 170, 182))
@@ -438,7 +440,9 @@ def draw_mice():
     line(300, 900, 300, 792, 22, (255, 255, 255))
     for i in range(5):
         line(289, 880 - i * 22, 311, 868 - i * 22, 11, RED)
-    ring(330, 786, 30, 20, (255, 255, 255))
+    ring(326, 792, 26, 19, (255, 255, 255))
+    line(312, 772, 330, 786, 10, RED)
+    line(344, 780, 352, 798, 10, RED)
     # flour sack
     rrect(612, 876, 676, 962, 18, (238, 226, 200))
     ellipse(644, 880, 32, 12, (255, 252, 244))
